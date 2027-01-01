@@ -96,13 +96,12 @@ class OpenSearchHelper():
     def delete_index(self, index) -> None :
         self.client.indices.delete(index=index)
 
-    def load_sc2_data(self, index, session_state) -> None:
+    def load_sc2_data(self, index, model_name) -> None:
         df_csv = pd.read_csv(filepath_or_buffer='data/starcraft2.csv')
         
         origin_question = []
         origin_text = []
         embedding_text = []
-        model_name = session_state['embedding_model_name']
 
         for idx, line in df_csv.iterrows():
             logger.info(f"\x1b[32m embedding {idx + 1} / {len(df_csv['Completion'])}")
